@@ -1,0 +1,665 @@
+// This file is auto-generated, don't edit it. Thanks.
+package client
+
+import (
+	"github.com/alibabacloud-go/tea/dara"
+)
+
+type iInvokeCommandRequest interface {
+	dara.Model
+	String() string
+	GoString() string
+	SetClientToken(v string) *InvokeCommandRequest
+	GetClientToken() *string
+	SetCommandId(v string) *InvokeCommandRequest
+	GetCommandId() *string
+	SetContainerId(v string) *InvokeCommandRequest
+	GetContainerId() *string
+	SetContainerName(v string) *InvokeCommandRequest
+	GetContainerName() *string
+	SetFrequency(v string) *InvokeCommandRequest
+	GetFrequency() *string
+	SetInstanceId(v []*string) *InvokeCommandRequest
+	GetInstanceId() []*string
+	SetLauncher(v string) *InvokeCommandRequest
+	GetLauncher() *string
+	SetOssOutputDelivery(v string) *InvokeCommandRequest
+	GetOssOutputDelivery() *string
+	SetOwnerAccount(v string) *InvokeCommandRequest
+	GetOwnerAccount() *string
+	SetOwnerId(v int64) *InvokeCommandRequest
+	GetOwnerId() *int64
+	SetParameters(v map[string]interface{}) *InvokeCommandRequest
+	GetParameters() map[string]interface{}
+	SetRegionId(v string) *InvokeCommandRequest
+	GetRegionId() *string
+	SetRepeatMode(v string) *InvokeCommandRequest
+	GetRepeatMode() *string
+	SetResourceGroupId(v string) *InvokeCommandRequest
+	GetResourceGroupId() *string
+	SetResourceOwnerAccount(v string) *InvokeCommandRequest
+	GetResourceOwnerAccount() *string
+	SetResourceOwnerId(v int64) *InvokeCommandRequest
+	GetResourceOwnerId() *int64
+	SetResourceTag(v []*InvokeCommandRequestResourceTag) *InvokeCommandRequest
+	GetResourceTag() []*InvokeCommandRequestResourceTag
+	SetTag(v []*InvokeCommandRequestTag) *InvokeCommandRequest
+	GetTag() []*InvokeCommandRequestTag
+	SetTerminationMode(v string) *InvokeCommandRequest
+	GetTerminationMode() *string
+	SetTimed(v bool) *InvokeCommandRequest
+	GetTimed() *bool
+	SetTimeout(v int64) *InvokeCommandRequest
+	GetTimeout() *int64
+	SetUsername(v string) *InvokeCommandRequest
+	GetUsername() *string
+	SetWindowsPasswordName(v string) *InvokeCommandRequest
+	GetWindowsPasswordName() *string
+	SetWorkingDir(v string) *InvokeCommandRequest
+	GetWorkingDir() *string
+}
+
+type InvokeCommandRequest struct {
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but make sure that the token is unique among different requests. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	//
+	// example:
+	//
+	// 123e4567-e89b-12d3-a456-42665544****
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// The command ID. You can call [DescribeCommands](https://help.aliyun.com/document_detail/64843.html) to query all available command IDs.
+	//
+	// >You can run public commands by specifying the command name. For more information, see [View and run Cloud Assistant public commands](https://help.aliyun.com/document_detail/429635.html).
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// c-e996287206324975b5fbe1d****
+	CommandId *string `json:"CommandId,omitempty" xml:"CommandId,omitempty"`
+	// The container ID. Only 64-bit hexadecimal strings are supported. You can use the `docker://`, `containerd://`, or `cri-o://` prefix to specify the container runtime.
+	//
+	// Precautions:
+	//
+	// - If you specify this parameter, Cloud Assistant executes the script in the specified container of the instance.
+	//
+	// - If you specify this parameter, the command can run only on Linux instances with Cloud Assistant Agent version 2.2.3.344 or later.
+	//
+	//     - To view the Cloud Assistant Agent version, see [Install Cloud Assistant Agent](https://help.aliyun.com/document_detail/64921.html).
+	//
+	//     - To upgrade the Cloud Assistant Agent version, see [Upgrade or disable upgrades for Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html).
+	//
+	// - If you specify this parameter, the `Username` parameter specified in this operation and the `WorkingDir` parameter specified in [CreateCommand](https://help.aliyun.com/document_detail/64844.html) do not take effect. The command is executed only by the default user in the default working directory of the container. For more information, see [Use Cloud Assistant to run commands in containers](https://help.aliyun.com/document_detail/456641.html).
+	//
+	// - If you specify this parameter, only Shell scripts can be executed in Linux containers. You cannot use a format such as `#!/usr/bin/python` at the beginning of the script to specify an interpreter. For more information, see [Use Cloud Assistant to run commands in containers](https://help.aliyun.com/document_detail/456641.html).
+	//
+	// example:
+	//
+	// ab141ddfbacfe02d9dbc25966ed971536124527097398d419a6746873fea****
+	ContainerId *string `json:"ContainerId,omitempty" xml:"ContainerId,omitempty"`
+	// The container name.
+	//
+	// Precautions:
+	//
+	// - If you specify this parameter, Cloud Assistant executes the script in the specified container of the instance.
+	//
+	// - If you specify this parameter, the command can run only on Linux instances with Cloud Assistant Agent version 2.2.3.344 or later.
+	//
+	//     - To view the Cloud Assistant Agent version, see [Install Cloud Assistant Agent](https://help.aliyun.com/document_detail/64921.html).
+	//
+	//     - To upgrade the Cloud Assistant Agent version, see [Upgrade or disable upgrades for Cloud Assistant Agent](https://help.aliyun.com/document_detail/134383.html).
+	//
+	// - If you specify this parameter, the `Username` parameter specified in this operation and the `WorkingDir` parameter specified in [CreateCommand](https://help.aliyun.com/document_detail/64844.html) do not take effect. The command is executed only by the default user in the default working directory of the container. For more information, see [Use Cloud Assistant to run commands in containers](https://help.aliyun.com/document_detail/456641.html).
+	//
+	// - If you specify this parameter, only Shell scripts can be executed in Linux containers. You cannot use a format such as `#!/usr/bin/python` at the beginning of the script to specify an interpreter. For more information, see [Use Cloud Assistant to run commands in containers](https://help.aliyun.com/document_detail/456641.html).
+	//
+	// example:
+	//
+	// test-container
+	ContainerName *string `json:"ContainerName,omitempty" xml:"ContainerName,omitempty"`
+	// The schedule on which the command is executed. Three types of scheduled execution are supported: fixed interval (based on a Rate expression), one-time execution at a specified time, and clock-based scheduling (based on a Cron expression).
+	//
+	// - Fixed interval execution: Based on a Rate expression, the command is executed at a set interval. The interval can be specified in seconds (s), minutes (m), hours (h), or days (d). This is suitable for scenarios that require execution at fixed intervals. Format: `rate(<interval value><interval unit>)`. For example, to execute every 5 minutes, use `rate(5m)`. Fixed interval execution has the following limits:
+	//
+	//     - The interval must not exceed 7 days or be less than 60 seconds, and must be greater than the timeout period of the scheduled task.
+	//
+	//     - The execution interval is based on a fixed frequency and is independent of the actual execution time of the task. For example, if the command is set to execute every 5 minutes and the task takes 2 minutes to complete, the next execution starts 3 minutes after the task completes.
+	//
+	//     - The command is not executed immediately when the task is created. For example, if the command is set to execute every 5 minutes, the first execution starts 5 minutes after the task is created.
+	//
+	// - One-time execution at a specified time: The command is executed once at the specified time zone and time. Format: `at(yyyy-MM-dd HH:mm:ss <time zone>)`. If no time zone is specified, UTC is used by default. The time zone supports the following three formats:
+	//
+	//     - Full time zone name: For example, `Asia/Shanghai` (China/Shanghai time) or `America/Los_Angeles` (US/Los Angeles time).
+	//
+	//     - Time zone offset from Greenwich Mean Time: For example, `GMT+8:00` (UTC+8) or `GMT-7:00` (UTC-7). When using the GMT format, leading zeros are not supported for the hour value.
+	//
+	//     - Time zone abbreviation: Only UTC (Coordinated Universal Time) is supported.
+	//
+	//   For example, to execute once at 13:15:30 on June 6, 2022 in China/Shanghai time, use: `at(2022-06-06 13:15:30 Asia/Shanghai)`. To execute once at 13:15:30 on June 6, 2022 in UTC-7, use: `at(2022-06-06 13:15:30 GMT-7:00)`.
+	//
+	// - Clock-based scheduling (based on a Cron expression): Based on a Cron expression, the command is executed on a set schedule. Format: `<seconds> <minutes> <hours> <day of month> <month> <day of week> <year (optional)> <time zone>`. The scheduled execution time is calculated based on the Cron expression in the specified time zone. If no time zone is specified, the system time zone of the instance is used by default. For more information about Cron expressions, see [Cron expressions](https://help.aliyun.com/document_detail/64769.html). The time zone supports the following three formats:
+	//
+	//     - Full time zone name: For example, `Asia/Shanghai` (China/Shanghai time) or `America/Los_Angeles` (US/Los Angeles time).
+	//
+	//     - Time zone offset from Greenwich Mean Time: For example, `GMT+8:00` (UTC+8) or `GMT-7:00` (UTC-7). When using the GMT format, leading zeros are not supported for the hour value.
+	//
+	//     - Time zone abbreviation: Only UTC (Coordinated Universal Time) is supported.
+	//
+	//   For example, to execute once at 10:15 every day in 2022 in China/Shanghai time, use `0 15 10 ? 	- 	- 2022 Asia/Shanghai`. To execute every 30 minutes from 10:00 to 11:30 every day in 2022 in UTC+8, use `0 0/30 10-11 	- 	- ? 2022 GMT+8:00`. To execute every 5 minutes from 14:00 to 14:55 every day in October every two years starting from 2022 in UTC, use `0 0/5 14 	- 10 ? 2022/2 UTC`.
+	//
+	//     >The minimum interval must be greater than or equal to the timeout period of the scheduled task and no less than 10 seconds.
+	Frequency *string `json:"Frequency,omitempty" xml:"Frequency,omitempty"`
+	// The list of instances on which to execute the command. You can specify up to 100 instance IDs. Valid values of N: 1 to 100.
+	//
+	// You can also apply for a quota increase in Quota Center (quota name: Maximum number of instances supported for command execution).
+	//
+	// example:
+	//
+	// i-bp185dy2o3o6n****
+	InstanceId []*string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty" type:"Repeated"`
+	// The bootstrap program for script execution. The value cannot exceed 1 KB in length.
+	//
+	// example:
+	//
+	// python3 -u {{ACS::ScriptFileName|Ext(".py")}}
+	Launcher *string `json:"Launcher,omitempty" xml:"Launcher,omitempty"`
+	// The OSS delivery configuration for the command execution output.
+	//
+	// - Format: oss://${BucketName}/${Prefix}, where ${BucketName} is the name of the destination OSS bucket and ${Prefix} is the directory prefix for delivery.
+	//
+	// example:
+	//
+	// oss://testBucket/testPrefix
+	OssOutputDelivery *string `json:"OssOutputDelivery,omitempty" xml:"OssOutputDelivery,omitempty"`
+	OwnerAccount      *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
+	OwnerId           *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	// The key-value pairs of custom parameters to pass in when the custom parameter feature is enabled. The number of custom parameters ranges from 0 to 10.
+	//
+	// - Map keys cannot be empty strings and can contain up to 64 characters.
+	//
+	// - Map values can be empty strings.
+	//
+	// - After Base64 encoding, the total length of the custom parameters and the original command content cannot exceed 24 KB.
+	//
+	// - The set of custom parameter names must be a subset of the parameter set defined when the command was created. For parameters that are not passed in, you can use empty strings as substitutes.
+	//
+	// You can unset this parameter to disable custom parameters.
+	//
+	// example:
+	//
+	// {"name":"Jack", "accessKey":"LTAI************"}
+	Parameters map[string]interface{} `json:"Parameters,omitempty" xml:"Parameters,omitempty"`
+	// The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// Specifies how the command is executed. Valid values:
+	//
+	// - Once: immediately executes the command.
+	//
+	// - Period: executes the command on a schedule. If you set this parameter to `Period`, you must also specify the `Frequency` parameter.
+	//
+	// - NextRebootOnly: automatically executes the command the next time the instance starts.
+	//
+	// - EveryReboot: automatically executes the command every time the instance starts.
+	//
+	// - DryRun: performs a dry run of the request without actually executing the command. The dry run checks request parameters, the instance execution environment, and the Cloud Assistant Agent status.
+	//
+	// Default value:
+	//
+	// - If you do not specify the `Frequency` parameter, the default value is `Once`.
+	//
+	// - If you specify the `Frequency` parameter, the command is executed as `Period` regardless of whether you set this parameter.
+	//
+	// Precautions:
+	//
+	// - You can call [StopInvocation](https://help.aliyun.com/document_detail/64838.html) to stop a pending or scheduled command execution.
+	//
+	// - If you set this parameter to `Period` or `EveryReboot`, you can call [DescribeInvocationResults](https://help.aliyun.com/document_detail/64845.html) and specify `IncludeHistory=true` to view the execution history of the scheduled command.
+	//
+	// example:
+	//
+	// Once
+	RepeatMode *string `json:"RepeatMode,omitempty" xml:"RepeatMode,omitempty"`
+	// The ID of the resource group for the command execution. When you specify this parameter:
+	//
+	// - The ECS instance specified by InstanceId must belong to this resource group if the instance is not in the default resource group.
+	//
+	// - You can filter command execution results by specifying this parameter (by calling [DescribeInvocations](https://help.aliyun.com/document_detail/64840.html) or [DescribeInvocationResults](https://help.aliyun.com/document_detail/64845.html)).
+	//
+	// example:
+	//
+	// rg-bp67acfmxazb4p****
+	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
+	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The tags used to filter instances. You can use tags to run commands in batches on instances with the same tag without specifying InstanceId.
+	ResourceTag []*InvokeCommandRequestResourceTag `json:"ResourceTag,omitempty" xml:"ResourceTag,omitempty" type:"Repeated"`
+	// The tags.
+	Tag []*InvokeCommandRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
+	// The mode in which the task is stopped (manually stopped or interrupted due to timeout). Valid values:
+	//
+	// - Process: stops the current script process.
+	//
+	// - ProcessTree: stops the current process tree (the script process and all child processes it created).
+	//
+	// example:
+	//
+	// ProcessTree
+	TerminationMode *string `json:"TerminationMode,omitempty" xml:"TerminationMode,omitempty"`
+	// >This parameter is deprecated and has no effect if specified.
+	//
+	// example:
+	//
+	// true
+	Timed *bool `json:"Timed,omitempty" xml:"Timed,omitempty"`
+	// The timeout period for the command execution. Unit: seconds.
+	//
+	// - The value must be at least 10 seconds.
+	//
+	// - If the command cannot run because of process issues, missing modules, or missing Cloud Assistant Agent, a timeout occurs. When a timeout occurs, the command process is forcefully terminated.
+	//
+	// - If you do not set this value, the timeout period specified when the command was created is used.
+	//
+	// - This value applies only to the current command execution and does not change the timeout period of the command itself.
+	//
+	// example:
+	//
+	// 60
+	Timeout *int64 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
+	// The username used to execute the command on the ECS instance. The value can be up to 255 characters in length.
+	//
+	// - For Linux instances, the command is executed as the root user by default.
+	//
+	// - For Windows instances, the command is executed as the System user by default.
+	//
+	// You can also specify another existing user on the instance to execute the command. Executing Cloud Assistant commands as a regular user is more secure. For more information, see [Configure a regular user to run Cloud Assistant commands](https://help.aliyun.com/document_detail/203771.html).
+	//
+	// example:
+	//
+	// test
+	Username *string `json:"Username,omitempty" xml:"Username,omitempty"`
+	// The name of the password used by the user to execute the command on a Windows instance. The value can be up to 255 characters in length.
+	//
+	// If you want to execute a command as a non-default user (System) on a Windows instance, you must specify both `Username` and this parameter. To reduce the risk of password leaks, store the plaintext password in the parameter repository of operations management, and pass in only the password name here. For more information, see [Encryption parameters](https://help.aliyun.com/document_detail/186828.html) and [Configure a regular user to run Cloud Assistant commands](https://help.aliyun.com/document_detail/203771.html).
+	//
+	// > This parameter is not required when you execute a command as the root user on a Linux instance or the System user on a Windows instance.
+	//
+	// example:
+	//
+	// axtSecretPassword
+	WindowsPasswordName *string `json:"WindowsPasswordName,omitempty" xml:"WindowsPasswordName,omitempty"`
+	// The directory in which the command is executed on the ECS instance. The value can be up to 200 characters in length.
+	//
+	// - If you do not set this value, the working directory specified when the command was created is used.
+	//
+	// - This value applies only to the current command execution and does not change the working directory of the command itself.
+	//
+	// example:
+	//
+	// /home/user
+	WorkingDir *string `json:"WorkingDir,omitempty" xml:"WorkingDir,omitempty"`
+}
+
+func (s InvokeCommandRequest) String() string {
+	return dara.Prettify(s)
+}
+
+func (s InvokeCommandRequest) GoString() string {
+	return s.String()
+}
+
+func (s *InvokeCommandRequest) GetClientToken() *string {
+	return s.ClientToken
+}
+
+func (s *InvokeCommandRequest) GetCommandId() *string {
+	return s.CommandId
+}
+
+func (s *InvokeCommandRequest) GetContainerId() *string {
+	return s.ContainerId
+}
+
+func (s *InvokeCommandRequest) GetContainerName() *string {
+	return s.ContainerName
+}
+
+func (s *InvokeCommandRequest) GetFrequency() *string {
+	return s.Frequency
+}
+
+func (s *InvokeCommandRequest) GetInstanceId() []*string {
+	return s.InstanceId
+}
+
+func (s *InvokeCommandRequest) GetLauncher() *string {
+	return s.Launcher
+}
+
+func (s *InvokeCommandRequest) GetOssOutputDelivery() *string {
+	return s.OssOutputDelivery
+}
+
+func (s *InvokeCommandRequest) GetOwnerAccount() *string {
+	return s.OwnerAccount
+}
+
+func (s *InvokeCommandRequest) GetOwnerId() *int64 {
+	return s.OwnerId
+}
+
+func (s *InvokeCommandRequest) GetParameters() map[string]interface{} {
+	return s.Parameters
+}
+
+func (s *InvokeCommandRequest) GetRegionId() *string {
+	return s.RegionId
+}
+
+func (s *InvokeCommandRequest) GetRepeatMode() *string {
+	return s.RepeatMode
+}
+
+func (s *InvokeCommandRequest) GetResourceGroupId() *string {
+	return s.ResourceGroupId
+}
+
+func (s *InvokeCommandRequest) GetResourceOwnerAccount() *string {
+	return s.ResourceOwnerAccount
+}
+
+func (s *InvokeCommandRequest) GetResourceOwnerId() *int64 {
+	return s.ResourceOwnerId
+}
+
+func (s *InvokeCommandRequest) GetResourceTag() []*InvokeCommandRequestResourceTag {
+	return s.ResourceTag
+}
+
+func (s *InvokeCommandRequest) GetTag() []*InvokeCommandRequestTag {
+	return s.Tag
+}
+
+func (s *InvokeCommandRequest) GetTerminationMode() *string {
+	return s.TerminationMode
+}
+
+func (s *InvokeCommandRequest) GetTimed() *bool {
+	return s.Timed
+}
+
+func (s *InvokeCommandRequest) GetTimeout() *int64 {
+	return s.Timeout
+}
+
+func (s *InvokeCommandRequest) GetUsername() *string {
+	return s.Username
+}
+
+func (s *InvokeCommandRequest) GetWindowsPasswordName() *string {
+	return s.WindowsPasswordName
+}
+
+func (s *InvokeCommandRequest) GetWorkingDir() *string {
+	return s.WorkingDir
+}
+
+func (s *InvokeCommandRequest) SetClientToken(v string) *InvokeCommandRequest {
+	s.ClientToken = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetCommandId(v string) *InvokeCommandRequest {
+	s.CommandId = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetContainerId(v string) *InvokeCommandRequest {
+	s.ContainerId = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetContainerName(v string) *InvokeCommandRequest {
+	s.ContainerName = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetFrequency(v string) *InvokeCommandRequest {
+	s.Frequency = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetInstanceId(v []*string) *InvokeCommandRequest {
+	s.InstanceId = v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetLauncher(v string) *InvokeCommandRequest {
+	s.Launcher = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetOssOutputDelivery(v string) *InvokeCommandRequest {
+	s.OssOutputDelivery = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetOwnerAccount(v string) *InvokeCommandRequest {
+	s.OwnerAccount = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetOwnerId(v int64) *InvokeCommandRequest {
+	s.OwnerId = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetParameters(v map[string]interface{}) *InvokeCommandRequest {
+	s.Parameters = v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetRegionId(v string) *InvokeCommandRequest {
+	s.RegionId = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetRepeatMode(v string) *InvokeCommandRequest {
+	s.RepeatMode = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetResourceGroupId(v string) *InvokeCommandRequest {
+	s.ResourceGroupId = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetResourceOwnerAccount(v string) *InvokeCommandRequest {
+	s.ResourceOwnerAccount = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetResourceOwnerId(v int64) *InvokeCommandRequest {
+	s.ResourceOwnerId = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetResourceTag(v []*InvokeCommandRequestResourceTag) *InvokeCommandRequest {
+	s.ResourceTag = v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetTag(v []*InvokeCommandRequestTag) *InvokeCommandRequest {
+	s.Tag = v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetTerminationMode(v string) *InvokeCommandRequest {
+	s.TerminationMode = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetTimed(v bool) *InvokeCommandRequest {
+	s.Timed = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetTimeout(v int64) *InvokeCommandRequest {
+	s.Timeout = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetUsername(v string) *InvokeCommandRequest {
+	s.Username = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetWindowsPasswordName(v string) *InvokeCommandRequest {
+	s.WindowsPasswordName = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) SetWorkingDir(v string) *InvokeCommandRequest {
+	s.WorkingDir = &v
+	return s
+}
+
+func (s *InvokeCommandRequest) Validate() error {
+	if s.ResourceTag != nil {
+		for _, item := range s.ResourceTag {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.Tag != nil {
+		for _, item := range s.Tag {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type InvokeCommandRequestResourceTag struct {
+	// The tag key used to filter instances.
+	//
+	// Precautions:
+	//
+	// - This parameter conflicts with the InstanceId parameter. You cannot specify both parameters at the same time.
+	//
+	// - Valid values of N: 1 to 10. The tag key cannot be an empty string.
+	//
+	// - The number of instances with the specified tag cannot exceed the limit of InstanceId.N. If the number of instances exceeds the limit, control the number of instances by adding batch tags, such as batch: b1.
+	//
+	// - The tag key can be up to 64 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+	//
+	// example:
+	//
+	// TestKey
+	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value used to filter instances.
+	//
+	// Precautions:
+	//
+	// - Valid values of N: 1 to 10.
+	//
+	// - The tag value can be an empty string.
+	//
+	// - The tag value can be up to 128 characters in length and cannot contain http:// or https://.
+	//
+	// example:
+	//
+	// TestValue
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s InvokeCommandRequestResourceTag) String() string {
+	return dara.Prettify(s)
+}
+
+func (s InvokeCommandRequestResourceTag) GoString() string {
+	return s.String()
+}
+
+func (s *InvokeCommandRequestResourceTag) GetKey() *string {
+	return s.Key
+}
+
+func (s *InvokeCommandRequestResourceTag) GetValue() *string {
+	return s.Value
+}
+
+func (s *InvokeCommandRequestResourceTag) SetKey(v string) *InvokeCommandRequestResourceTag {
+	s.Key = &v
+	return s
+}
+
+func (s *InvokeCommandRequestResourceTag) SetValue(v string) *InvokeCommandRequestResourceTag {
+	s.Value = &v
+	return s
+}
+
+func (s *InvokeCommandRequestResourceTag) Validate() error {
+	return dara.Validate(s)
+}
+
+type InvokeCommandRequestTag struct {
+	// The tag key for the command execution. Valid values of N: 1 to 20. The tag key cannot be an empty string.
+	//
+	// If you use a single tag to filter resources, the number of resources with this tag cannot exceed 1,000. If you use multiple tags to filter resources, the number of resources with all specified tags attached cannot exceed 1,000. If the number of resources exceeds 1,000, execute the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query resources.
+	//
+	// The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	//
+	// example:
+	//
+	// TestKey
+	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value for the command execution. Valid values of N: 1 to 20. The tag value can be an empty string.
+	//
+	// The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
+	//
+	// example:
+	//
+	// TestValue
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s InvokeCommandRequestTag) String() string {
+	return dara.Prettify(s)
+}
+
+func (s InvokeCommandRequestTag) GoString() string {
+	return s.String()
+}
+
+func (s *InvokeCommandRequestTag) GetKey() *string {
+	return s.Key
+}
+
+func (s *InvokeCommandRequestTag) GetValue() *string {
+	return s.Value
+}
+
+func (s *InvokeCommandRequestTag) SetKey(v string) *InvokeCommandRequestTag {
+	s.Key = &v
+	return s
+}
+
+func (s *InvokeCommandRequestTag) SetValue(v string) *InvokeCommandRequestTag {
+	s.Value = &v
+	return s
+}
+
+func (s *InvokeCommandRequestTag) Validate() error {
+	return dara.Validate(s)
+}
