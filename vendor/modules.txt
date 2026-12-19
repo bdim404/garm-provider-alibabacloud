@@ -17,9 +17,10 @@ github.com/alibabacloud-go/darabonba-encode-util/client
 # github.com/alibabacloud-go/darabonba-map v0.0.2
 ## explicit; go 1.14
 github.com/alibabacloud-go/darabonba-map/client
-# github.com/alibabacloud-go/darabonba-openapi/v2 v2.2.6
+# github.com/alibabacloud-go/darabonba-openapi/v2 v2.2.7
 ## explicit; go 1.14
 github.com/alibabacloud-go/darabonba-openapi/v2/client
+github.com/alibabacloud-go/darabonba-openapi/v2/internal/useragent
 github.com/alibabacloud-go/darabonba-openapi/v2/models
 github.com/alibabacloud-go/darabonba-openapi/v2/utils
 github.com/alibabacloud-go/darabonba-openapi/v2/websocketUtils
@@ -32,7 +33,7 @@ github.com/alibabacloud-go/darabonba-string/client
 # github.com/alibabacloud-go/debug v1.0.1
 ## explicit; go 1.18
 github.com/alibabacloud-go/debug/debug
-# github.com/alibabacloud-go/ecs-20140526/v7 v7.11.8
+# github.com/alibabacloud-go/ecs-20140526/v7 v7.11.9
 ## explicit; go 1.14
 github.com/alibabacloud-go/ecs-20140526/v7/client
 # github.com/alibabacloud-go/endpoint-util v1.1.0
@@ -49,7 +50,7 @@ github.com/alibabacloud-go/tea/utils
 # github.com/alibabacloud-go/tea-utils/v2 v2.0.10
 ## explicit; go 1.14
 github.com/alibabacloud-go/tea-utils/v2/service
-# github.com/aliyun/credentials-go v1.4.14
+# github.com/aliyun/credentials-go v1.4.15
 ## explicit; go 1.14
 github.com/aliyun/credentials-go
 github.com/aliyun/credentials-go/credentials

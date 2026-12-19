@@ -4,10 +4,10 @@ go 1.26.0
 
 require (
 	github.com/BurntSushi/toml v1.6.0
-	github.com/alibabacloud-go/darabonba-openapi/v2 v2.2.6
-	github.com/alibabacloud-go/ecs-20140526/v7 v7.11.8
+	github.com/alibabacloud-go/darabonba-openapi/v2 v2.2.7
+	github.com/alibabacloud-go/ecs-20140526/v7 v7.11.9
 	github.com/alibabacloud-go/tea v1.5.4
-	github.com/aliyun/credentials-go v1.4.14
+	github.com/aliyun/credentials-go v1.4.15
 	github.com/cloudbase/garm-provider-common v0.1.11
 	github.com/invopop/jsonschema v0.14.0
 	github.com/stretchr/testify v1.12.1
